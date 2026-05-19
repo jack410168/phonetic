@@ -12,8 +12,6 @@
   .header{text-align:center;margin-bottom:18px;}
   .header h1{font-family:'JetBrains Mono',monospace;font-size:1.4rem;font-weight:600;color:var(--accent);letter-spacing:2px;margin-bottom:4px;}
   .header p{color:var(--muted);font-size:0.8rem;}
-
-  /* API Key 區域 */
   .key-section{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:12px;}
   .key-label{font-size:0.72rem;color:var(--muted);margin-bottom:6px;display:flex;align-items:center;gap:6px;}
   .key-status{width:8px;height:8px;border-radius:50%;background:#ff6b6b;flex-shrink:0;}
@@ -21,21 +19,18 @@
   .key-row{display:flex;gap:8px;align-items:center;}
   .key-row input{flex:1;background:var(--card);border:1px solid var(--border);border-radius:8px;outline:none;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:0.8rem;padding:7px 10px;}
   .key-row input::placeholder{color:var(--muted);}
-  .key-save{background:var(--accent);border:none;border-radius:8px;color:#fff;cursor:pointer;padding:7px 12px;font-size:0.8rem;font-weight:600;white-space:nowrap;}
+  .key-save{background:var(--accent);border:none;border-radius:8px;color:#fff;cursor:pointer;padding:7px 12px;font-size:0.8rem;font-weight:600;}
   .key-clear{background:none;border:1px solid var(--border);border-radius:8px;color:var(--muted);cursor:pointer;padding:7px 10px;font-size:0.8rem;}
-
   .input-row{display:flex;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:10px;}
   .input-row input{flex:1;background:transparent;border:none;outline:none;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:1.05rem;}
   .input-row input::placeholder{color:var(--muted);}
   .speak-btn{background:none;border:1px solid var(--border);border-radius:8px;color:var(--accent);cursor:pointer;padding:6px 10px;font-size:1.1rem;}
   .analyze-btn{background:var(--accent);border:none;border-radius:8px;color:#fff;cursor:pointer;padding:8px 14px;font-size:0.88rem;font-weight:600;min-width:60px;}
   .analyze-btn:disabled{opacity:0.5;cursor:not-allowed;}
-
   .phonetic-bar{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-family:'JetBrains Mono',monospace;font-size:0.88rem;color:var(--accent3);margin-bottom:14px;min-height:36px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
   .phonetic-label{color:var(--muted);font-size:0.75rem;}
   .syllable-chip{background:#1e2d1e;border:1px solid #2e5e3e;border-radius:4px;padding:2px 7px;font-size:0.78rem;}
   .meaning-tag{display:inline-block;background:#2a2060;border:1px solid var(--accent);border-radius:4px;padding:2px 8px;font-size:0.75rem;color:var(--accent);margin-left:4px;}
-
   .group-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:12px;}
   .group-header{background:var(--card);padding:8px 12px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);}
   .group-index{background:var(--accent);color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;flex-shrink:0;}
@@ -47,12 +42,10 @@
   .char-btn .char-sub{display:block;font-size:0.58rem;color:var(--muted);margin-top:1px;}
   .char-btn.selected{background:var(--selected-bg);border-color:var(--accent);color:#fff;box-shadow:0 0 8px rgba(91,127,255,0.3);}
   .char-btn.selected .char-sub{color:#99aaff;}
-
   .result-section{background:var(--surface);border:1px solid var(--accent3);border-radius:12px;overflow:hidden;margin-bottom:14px;}
   .result-header{background:#1b3a2f;padding:8px 12px;font-size:0.78rem;color:var(--accent3);font-weight:600;letter-spacing:1px;border-bottom:1px solid #2e5e3e;}
   .result-text{padding:10px 12px;font-family:'JetBrains Mono',monospace;font-size:0.9rem;color:var(--text);word-break:break-all;min-height:40px;line-height:1.6;}
   .copy-btn{display:flex;align-items:center;justify-content:center;width:calc(100% - 24px);margin:0 12px 12px;background:var(--accent3);color:#0a1a12;border:none;border-radius:8px;padding:11px;font-size:0.9rem;font-weight:700;cursor:pointer;}
-
   .error-msg{background:#2a1515;border:1px solid #ff6b6b44;border-radius:8px;padding:10px 12px;color:var(--accent2);font-size:0.82rem;margin-bottom:12px;}
   .loading{display:flex;align-items:center;justify-content:center;gap:10px;padding:24px;color:var(--muted);font-size:0.88rem;}
   .spinner{width:20px;height:20px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 0.8s linear infinite;}
@@ -62,20 +55,18 @@
 </style>
 </head>
 <body>
-
 <div class="header">
   <h1>// PHONETIC MAP</h1>
   <p>輸入英文字，AI 自動分析音節，配對近似粵語字</p>
 </div>
 
-<!-- API Key 區域 -->
 <div class="key-section">
   <div class="key-label">
     <div class="key-status" id="keyStatus"></div>
-    <span id="keyLabel">Anthropic API Key（儲存於本機）</span>
+    <span id="keyLabel">Gemini API Key（儲存於本機）</span>
   </div>
   <div class="key-row">
-    <input type="password" id="keyInput" placeholder="sk-ant-api03-..." autocomplete="off"/>
+    <input type="password" id="keyInput" placeholder="AIzaSy..." autocomplete="off"/>
     <button class="key-save" id="keySave">儲存</button>
     <button class="key-clear" id="keyClear">清除</button>
   </div>
@@ -108,54 +99,44 @@
 const $=id=>document.getElementById(id);
 let CW='',CM='',SEL={};
 
-// ── API Key 管理 ──────────────────────────────────────
 function loadKey(){
-  const k=localStorage.getItem('anthropic_key')||'';
-  if(k){
-    $('keyInput').value=k;
-    $('keyStatus').classList.add('ok');
-    $('keyLabel').textContent='API Key 已儲存 ✓';
-  }
+  const k=localStorage.getItem('gemini_key')||'';
+  if(k){$('keyInput').value=k;$('keyStatus').classList.add('ok');$('keyLabel').textContent='Gemini API Key 已儲存 ✓';}
   return k;
 }
-
 $('keySave').addEventListener('click',()=>{
   const v=$('keyInput').value.trim();
-  if(!v.startsWith('sk-')){showToast('Key 格式唔對');return;}
-  localStorage.setItem('anthropic_key',v);
+  if(!v.startsWith('AIza')){showToast('Key 格式唔對');return;}
+  localStorage.setItem('gemini_key',v);
   $('keyStatus').classList.add('ok');
-  $('keyLabel').textContent='API Key 已儲存 ✓';
+  $('keyLabel').textContent='Gemini API Key 已儲存 ✓';
   showToast('已儲存！');
 });
-
 $('keyClear').addEventListener('click',()=>{
-  localStorage.removeItem('anthropic_key');
+  localStorage.removeItem('gemini_key');
   $('keyInput').value='';
   $('keyStatus').classList.remove('ok');
-  $('keyLabel').textContent='Anthropic API Key（儲存於本機）';
+  $('keyLabel').textContent='Gemini API Key（儲存於本機）';
   showToast('已清除');
 });
-
 loadKey();
 
-// ── 分析 ──────────────────────────────────────────────
 $('speakBtn').addEventListener('click',()=>speak($('wordInput').value.trim()));
 $('wordInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('analyzeBtn').click();});
 
 $('analyzeBtn').addEventListener('click',async()=>{
   const word=$('wordInput').value.trim().toLowerCase();
   if(!word||!/^[a-zA-Z']+$/.test(word)){showErr('請輸入英文字（只限字母）');return;}
-  const apiKey=localStorage.getItem('anthropic_key')||'';
-  if(!apiKey){showErr('請先輸入並儲存 Anthropic API Key');return;}
+  const apiKey=localStorage.getItem('gemini_key')||'';
+  if(!apiKey){showErr('請先輸入並儲存 Gemini API Key');return;}
   hideErr(); CW=word; SEL={};
   $('groupsContainer').innerHTML='';
   $('resultSection').style.display='none';
   $('phoneticBar').innerHTML=`<span class="phonetic-label">IPA：</span><span style="color:var(--muted);font-size:0.8rem">分析中...</span>`;
   $('analyzeBtn').disabled=true;
   $('loadingDiv').style.display='flex';
-
   try{
-    const result=await analyzeWithAI(word,apiKey);
+    const result=await analyzeWithGemini(word,apiKey);
     $('loadingDiv').style.display='none';
     renderResult(word,result);
     speak(word);
@@ -167,8 +148,8 @@ $('analyzeBtn').addEventListener('click',async()=>{
   }
 });
 
-async function analyzeWithAI(word,apiKey){
-  const prompt=`你係一個英語語音學同粵語專家。分析英文字 "${word}"，只返回 JSON，唔好有任何其他文字或 markdown：
+async function analyzeWithGemini(word,apiKey){
+  const prompt=`你係一個英語語音學同粵語專家。分析英文字 "${word}"，只返回 JSON，唔好有任何其他文字或 markdown 符號：
 
 {
   "ipa": "完整IPA音標",
@@ -193,31 +174,25 @@ async function analyzeWithAI(word,apiKey){
 
 規則：
 - 音節要根據實際IPA發音拆分，唔係英文拼寫
-- duvet = [djuː]+[veɪ]，唔係du+vet
+- duvet=[djuː]+[veɪ]，唔係du+vet
 - cantonese 每音節最少6個，按音似度排序
 - 粵拼要正確，字要真實
 - reason 用廣東話`;
 
-  const resp=await fetch('https://api.anthropic.com/v1/messages',{
-    method:'POST',
-    headers:{
-      'Content-Type':'application/json',
-      'x-api-key':apiKey,
-      'anthropic-version':'2023-06-01',
-      'anthropic-dangerous-direct-browser-access':'true'
-    },
-    body:JSON.stringify({
-      model:'claude-sonnet-4-20250514',
-      max_tokens:1000,
-      messages:[{role:'user',content:prompt}]
-    })
-  });
+  const resp=await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`,
+    {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})
+    }
+  );
   if(!resp.ok){
     const err=await resp.json().catch(()=>({}));
     throw new Error(err.error?.message||'HTTP '+resp.status);
   }
   const data=await resp.json();
-  const text=data.content.map(i=>i.text||'').join('');
+  const text=data.candidates?.[0]?.content?.parts?.[0]?.text||'';
   const clean=text.replace(/```json|```/g,'').trim();
   return JSON.parse(clean);
 }
@@ -226,32 +201,17 @@ function renderResult(word,result){
   CM=result.meaning||'';
   const bar=$('phoneticBar');
   bar.innerHTML=`<span class="phonetic-label">IPA：</span><span style="color:var(--accent3);font-family:'JetBrains Mono',monospace">${result.ipa}</span><span class="meaning-tag">${CM}</span>`;
-  result.syllables.forEach(s=>{
-    const c=document.createElement('span');
-    c.className='syllable-chip';c.textContent=s.text;bar.appendChild(c);
-  });
-
+  result.syllables.forEach(s=>{const c=document.createElement('span');c.className='syllable-chip';c.textContent=s.text;bar.appendChild(c);});
   result.syllables.forEach((syl,idx)=>{
     SEL[idx]=[];
     const card=document.createElement('div');
     card.className='group-card';
-    card.innerHTML=`
-      <div class="group-header">
-        <div class="group-index">${idx+1}</div>
-        <div class="group-syllable">「${syl.text}」 <span style="color:var(--muted);font-size:0.78rem">${syl.ipa}</span></div>
-        <div class="group-desc">${syl.desc||''}</div>
-      </div>
-      <div class="chars-grid" id="g${idx}"></div>`;
+    card.innerHTML=`<div class="group-header"><div class="group-index">${idx+1}</div><div class="group-syllable">「${syl.text}」 <span style="color:var(--muted);font-size:0.78rem">${syl.ipa}</span></div><div class="group-desc">${syl.desc||''}</div></div><div class="chars-grid" id="g${idx}"></div>`;
     $('groupsContainer').appendChild(card);
     const grid=$(`g${idx}`);
-    (syl.cantonese||[]).forEach(item=>{
-      grid.appendChild(mkBtn(item.char,item.jyutping,idx,item.char,false,item.reason));
-    });
-    (syl.english_similar||[]).forEach(ew=>{
-      grid.appendChild(mkBtn(ew,'EN',idx,ew,true,''));
-    });
+    (syl.cantonese||[]).forEach(item=>{grid.appendChild(mkBtn(item.char,item.jyutping,idx,item.char,false,item.reason));});
+    (syl.english_similar||[]).forEach(ew=>{grid.appendChild(mkBtn(ew,'EN',idx,ew,true,''));});
   });
-
   $('resultSection').style.display='block';
   updateResult();
 }
